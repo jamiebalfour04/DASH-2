@@ -26,6 +26,9 @@ $editorCss = $editorOptions['custom_css'] ?? '';
         enableCss: false,
         enableJs: false
       });
+      if (field.closest('#front_notes') && typeof editor.hideFooter === 'function') {
+        editor.hideFooter(true);
+      }
       if (post) {
         const endpoint = new URL('upload.php', root).href;
         editor.setImageUploadURL(endpoint).setMediaUploadURL(endpoint);
