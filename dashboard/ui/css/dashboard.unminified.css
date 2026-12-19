@@ -81,6 +81,26 @@
     --top-bar-gradient: radial-gradient(circle at 12% 20%, rgb(255 255 255 / 0.16) 0 7%, transparent 7.5%), radial-gradient(circle at 82% 70%, rgb(255 255 255 / 0.12) 0 11%, transparent 11.5%), linear-gradient(135deg, transparent 0 42%, rgb(255 255 255 / 0.08) 42% 48%, transparent 48%), linear-gradient(110deg, #24037c, #9a315f 45%, #ff8800);
   }
 
+  #main .large_group > .row .front_post {
+    background: #20262c;
+    border-color: #46535e;
+    box-shadow: 0 5px 16px rgba(0, 0, 0, .24);
+  }
+
+  #main .large_group > .row .front_post:hover {
+    border-color: #5898b8;
+    box-shadow: 0 10px 22px rgba(0, 0, 0, .32);
+  }
+
+  #main .front_post .title {
+    border-color: #56636d;
+    color: #e4ebef;
+  }
+
+  #main .front_post .intro {
+    color: #c2ccd2;
+  }
+
   ::-webkit-calendar-picker-indicator {
     filter: invert(1);
   }
