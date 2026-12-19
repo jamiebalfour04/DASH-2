@@ -336,7 +336,6 @@ $("#main_menu_button").on("click", function() {
 
 function submitAjax(form, action){
   Dash.showAjaxLoader();
-  tinyMCE.triggerSave(true, true);
   $.ajax({
     url : action,
     method : "post",

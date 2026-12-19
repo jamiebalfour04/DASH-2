@@ -10,6 +10,8 @@ class DashForm extends DashCoreClass{
   private $addLogo = false;
   private $centered = false;
   private $ajax = false;
+  private $postSettingsOffset = null;
+  private $postEditor = false;
 
   public function __construct($link=null){
     $this->link = $link;
@@ -36,7 +38,11 @@ class DashForm extends DashCoreClass{
 
     $this->createNewSection();
 
-    if(count($this->parts) > 1){
+    // Only compose the three post sections. Other forms retain their original navigation.
+    $singlePost = $this->postEditor && count($this->parts) === 3 && $this->postSettingsOffset !== null;
+    if($singlePost){
+      $classes[] = 'post-workspace';
+    } elseif(count($this->parts) > 1){
       $use_sections = true;
     }
 
@@ -70,6 +76,15 @@ class DashForm extends DashCoreClass{
     }
     if($this->addLogo){
       echo '<div class="logo_holder"><div class="logo"><span class="icon-Dash glyph"></span></div></div>';
+    }
+
+    if($singlePost){
+      $writing = substr($this->parts[0], 0, $this->postSettingsOffset) . $this->parts[1];
+      $settings = substr($this->parts[0], $this->postSettingsOffset);
+      $publishing = $this->parts[2];
+      require __DIR__.'/../../ui/php/post-workspace.php';
+      echo '</form>';
+      return;
     }
 
     echo '<div class="window_inner">';
@@ -227,6 +242,9 @@ class DashForm extends DashCoreClass{
   }
 
   public function addDropdownPill($text, $name, $placeholder="", $id="", $additional="", $items="", $selected=null) {
+    if($name === 'category' && empty($this->parts)){
+      $this->postSettingsOffset = strlen($this->html);
+    }
     $this->html .= '<label class="pill dropdown"><span class="pill_name">' . $text . '</span>';
 
     //Add space to additional
@@ -272,8 +290,11 @@ class DashForm extends DashCoreClass{
   }
 
   public function addContentEditor($content="", $placeholder="Content"){
-    $output = "";
-    $this->html .= '<div class="mceholder"><div class="central"><textarea placeholder="'.$placeholder.'" name="content" id="contents" aria-hidden="true">'.$content.'</textarea></div></div>';
+    $post = in_array($this->link, [DashboardLinks::NEW_CONTENT_ACTION, DashboardLinks::EDIT_CONTENT_ACTION], true);
+    $this->postEditor = $post;
+    $label = htmlspecialchars($placeholder, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    $value = htmlspecialchars((string)$content, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    $this->html .= '<div class="dash-editor"><div class="central"><textarea name="content" id="contents" data-dash-editor="'.($post ? 'post' : 'note').'" aria-label="'.$label.'" placeholder="'.$label.'">'.$value.'</textarea></div></div>';
   }
 
   private static function addInput($type, $name, $placeholder="", $id="", $additional="", $value="") {

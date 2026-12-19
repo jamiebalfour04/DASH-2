@@ -31,6 +31,7 @@ class MainAction extends DashAction {
     //Start preparing the data for entry
     $title = htmlentities($_POST['title']);
     $content = $_POST['content'];
+    $note_id = $_POST['note_id'];
     $user_id = $dashboard->getDashboardUser()->getUserID();
 
     //Set up the info we need, we may not need the poster value to be set

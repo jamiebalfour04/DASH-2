@@ -1,5 +1,5 @@
       <div class="group" id="footer">
-        DASH 2.0 (preview) | © Jamie Balfour 2014 - 2018, 2021
+        DASH 2.1 (release) | © Jamie Balfour 2014 - 2018, 2021, 2026
       </div>
     </div>
     <div id="console">
@@ -15,7 +15,7 @@
   <img src="<?php echo DASHBOARD_PATH; ?>ui/images/loader.gif" alt="Loading">
 </div>
 <?php
-require_once dirname(__FILE__).'/../editor/tinymce/main.php';
+require __DIR__.'/../editor/main.php';
 ?>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/4.10.0/d3.min.js"></script>

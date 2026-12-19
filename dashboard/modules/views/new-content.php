@@ -43,9 +43,11 @@ class MainView extends DashView{
 
     $form->createNewSection();
     $form->addHtml("<p>Publishing this post</p>");
+    $form->addHtml('<div class="publishing-options">');
     $form->addPill("Publish publicly", "radio", "status", "", "", "checked", "2");
     $form->addPill("Publish privately", "radio", "status", "", "", "", "1");
     $form->addPill("Save and don't publish", "radio", "status", "", "", "", "0");
+    $form->addHtml('</div>');
 
     $form->addHtml('<table class="table_pill"><tr><td>');
     $form->addDropdownPill("Banner image", "banner_image", "Post image", "", "banner_img", array("" => "None"), "");

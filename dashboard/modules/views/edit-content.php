@@ -121,6 +121,7 @@ class MainView extends DashView{
 
       $form->createNewSection();
       $form->addHtml("<p>Publishing this post</p>");
+      $form->addHtml('<div class="publishing-options">');
 
       if($post->getStatus() == 2){
         $form->addPill("Publish publicly", "radio", "status", "", "", "checked", "2");
@@ -137,6 +138,7 @@ class MainView extends DashView{
       } else{
         $form->addPill("Save and don't publish", "radio", "status", "", "", "", "0");
       }
+      $form->addHtml('</div>');
 
 
       $form->addHtml('<table class="table_pill"><tr><td>');

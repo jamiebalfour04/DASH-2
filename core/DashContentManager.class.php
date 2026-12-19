@@ -170,7 +170,7 @@ class DashContentManager extends DashCoreClass{
     return $out;
   }
 
-  public function fetchPostByName($friendlyName){
+  /*public function fetchPostByName($friendlyName){
     $query = 'SELECT * FROM ' . $this->getPostsTableString() . ' WHERE friendly_name = :friendly_name';
 
     $newSearch = "";
@@ -187,6 +187,35 @@ class DashContentManager extends DashCoreClass{
       if($newSearch != ""){
         $newSearch .= ' AND';
       }
+      $newSearch .= ' status != 0';
+    }
+
+    $query .= $newSearch;
+
+    $stmt = $this->con->prepare($query);
+
+    $stmt->execute(array(":friendly_name" => $friendlyName));
+    $post = null;
+    if($stmt->rowCount() > 0){
+      $post = $stmt->fetchObject("DashPost");
+      $this->posts = array($post);
+    }
+
+    return $post;
+
+  }*/
+
+  public function fetchPostByName($friendlyName, $isAdmin = false) {
+    $query = 'SELECT * FROM ' . $this->getPostsTableString() . ' WHERE friendly_name = :friendly_name';
+
+
+
+    $newSearch = "";
+
+    if(!$isAdmin){
+      $newSearch = " AND ";
+      $newSearch .= ' status != 1';
+      $newSearch .= ' AND';
       $newSearch .= ' status != 0';
     }
 

@@ -34,22 +34,22 @@ class MainView extends DashView{
               Your information
             </div>
             <div class="content">
-              <div style="background:linear-gradient(90deg, #29a1a1, #08e3e3, #29a1a1);" class="widget">
+              <div class="widget stat-card stat-card-role">
                 <div>You have</div>
                 <div class="value"><?php echo strtolower(DashHelperFunctions::roleToString($user->getRole())); ?></div>
                 <div>privileges</div>
               </div>
-              <div style="background:linear-gradient(90deg, #0f9b1a, #00f513, #0f9b1a);" class="widget">
+              <div class="widget stat-card stat-card-ip">
                 <div>You connected from</div>
                 <div class="value"><?php echo $_SERVER['REMOTE_ADDR']; ?></div>
                 <div>(your IP address)</div>
               </div>
-              <div style="background:linear-gradient(90deg, #fa3c4c, #fd8d96, #fa3c4c);" class="widget">
+              <div class="widget stat-card stat-card-posts">
                 <div>You've posted</div>
                 <div class="value"><?php echo $user->getPostCount($dashboard); ?></div>
                 <div>times</div>
               </div>
-              <div style="background:linear-gradient(90deg, #3cabfa, #a9d4f3, #3cabfa);" class="widget">
+              <div class="widget stat-card stat-card-notes">
                 <div>You've created</div>
                 <div class="value"><?php echo $user->getNoteCount($dashboard); ?></div>
                 <div>notes</div>
@@ -85,7 +85,7 @@ class MainView extends DashView{
           <?php
           foreach($posts as $post){
           ?>
-          <div class="col_lg_4 col_md_4 col_sm_6">
+          <div class="col_lg_6 col_md_6 col_sm_6">
             <a href="<?php echo DashboardLinks::PREVIEW_CONTENT_VIEW.'/'.$post->getFriendlyName();?>" class="front_post">
               <div class="title">
                 <?php echo $post->getTitle();?>
